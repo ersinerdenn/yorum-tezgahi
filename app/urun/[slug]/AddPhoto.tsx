@@ -25,7 +25,7 @@ export default function AddPhoto({ productId }: { productId: string }) {
   return (
     <div className="mt-4">
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPick} className="hidden" />
-      <button type="button" disabled={busy} onClick={() => input.current?.click()} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-amber shadow-sm hover:shadow-md disabled:opacity-50 focus-ring">{busy ? "Yükleniyor…" : "📷 Fotoğraf ekle"}</button>
+      <button type="button" disabled={busy} onClick={() => input.current?.click()} className="rounded bg-surface px-4 py-2 text-sm font-medium text-amber border border-ink hover:bg-amberSoft disabled:opacity-50 focus-ring">{busy ? "Yükleniyor…" : "📷 Fotoğraf ekle"}</button>
       {error && <p className="mt-2 text-sm text-rust">{error}</p>}
     </div>
   );

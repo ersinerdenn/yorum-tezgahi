@@ -81,7 +81,7 @@ export default async function ProductPage({
         <Link href={`/kategori/${product.subcategory.slug}`} className="text-xs font-semibold uppercase tracking-wide text-steelLight hover:text-ink">← {product.subcategory.name}</Link>
         {product.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.imageUrl} alt={`${product.brand} ${product.model}`} className="mt-4 max-h-80 w-full rounded-3xl bg-surface object-contain card-shadow" />
+          <img src={product.imageUrl} alt={`${product.brand} ${product.model}`} className="mt-4 max-h-80 w-full rounded bg-surface object-contain card-shadow" />
         )}
         <p className="mt-4 text-xs font-medium text-steelLight">{product.brand}</p>
         <h1 className="mt-1 text-3xl font-extrabold text-ink sm:text-4xl">{product.model}</h1>
@@ -96,17 +96,17 @@ export default async function ProductPage({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-ink">Yorumlar</h2>
           {user ? <ReviewForm productSlug={product.slug} metricSchema={metricSchema} /> : (
-            <Link href="/giris" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 transition-opacity focus-ring">Yorum yazmak için giriş yap</Link>
+            <Link href="/giris" className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 transition-opacity focus-ring">Yorum yazmak için giriş yap</Link>
           )}
         </div>
 
         {reviewCount === 0 ? (
-          <p className="mt-6 rounded-2xl bg-surface p-6 text-sm text-steel shadow-sm">Bu ürün için henüz yorum yapılmadı. İlk yorumu sen yazabilirsin.</p>
+          <p className="mt-6 rounded bg-surface p-6 text-sm text-steel border border-ink">Bu ürün için henüz yorum yapılmadı. İlk yorumu sen yazabilirsin.</p>
         ) : (
           <>
             <div className="mt-5"><Suspense fallback={null}><ReviewFilters /></Suspense></div>
             {visibleReviews.length === 0 ? (
-              <p className="mt-6 rounded-2xl bg-surface p-6 text-sm text-steel shadow-sm">Bu filtreye uyan bir yorum yok.</p>
+              <p className="mt-6 rounded bg-surface p-6 text-sm text-steel border border-ink">Bu filtreye uyan bir yorum yok.</p>
             ) : (
               <div className="mt-6 space-y-4">
                 {visibleReviews.map((r) => (
