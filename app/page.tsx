@@ -37,9 +37,12 @@ export default async function HomePage() {
         <div className="space-y-7">
           {categories.map((cat) => (
             <div key={cat.slug}>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-steelLight">{cat.name}</p>
+              <div className="mb-3 flex items-baseline justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">{cat.name}</p>
+                {cat.subcategories.length > 6 && <Link href="/kategoriler" className="text-xs font-medium text-amber hover:underline">Tümünü gör ({cat.subcategories.length})</Link>}
+              </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {cat.subcategories.map((c) => (
+                {cat.subcategories.slice(0, 6).map((c) => (
                   <Link key={c.slug} href={`/kategori/${c.slug}`} className="rounded bg-surface p-4 text-center border border-ink transition-shadow hover:bg-amberSoft focus-ring">
                     <p className="font-semibold text-ink">{c.name}</p>
                     <p className="mt-0.5 text-xs text-steelLight">{c._count.products} ürün</p>
