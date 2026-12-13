@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Yorum Tezgahı", url: "https://yorumtezgahi.com", inLanguage: "tr", potentialAction: { "@type": "SearchAction", target: "https://yorumtezgahi.com/ara?q={search_term_string}", "query-input": "required name=search_term_string" } }) }} />
         <Navbar />
         {children}
         <Footer />
