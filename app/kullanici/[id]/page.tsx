@@ -41,7 +41,7 @@ export default async function UserPage({ params, searchParams }: { params: { id:
         )}
         <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">{isMe ? "Profilim" : "Kullanıcı"}</p>
         <div className="mt-3 flex items-center gap-4">
-          <Avatar emoji={profile.avatarEmoji} color={profile.avatarColor} name={profile.displayName} level={level.key} size={72} />
+          <Avatar url={profile.avatarUrl} emoji={profile.avatarEmoji} color={profile.avatarColor} name={profile.displayName} level={level.key} size={72} />
           <div>
             <h1 className="text-3xl font-extrabold text-ink">{profile.displayName}<LevelBadge level={level.key} /></h1>
             <p className="text-sm text-steel">{since} tarihinden beri üye</p>
@@ -60,7 +60,7 @@ export default async function UserPage({ params, searchParams }: { params: { id:
             <div className="mt-1.5 h-2 rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${level.next.pct}%`, background: "linear-gradient(90deg,#8b5cf6,#ec4899)" }} /></div>
           </div>
         )}
-        {isMe && <EditProfile founder={founder} current={{ displayName: profile.displayName, avatarEmoji: profile.avatarEmoji, avatarColor: profile.avatarColor, bio: profile.bio, instagram: profile.instagram }} />}
+        {isMe && <EditProfile founder={founder} current={{ displayName: profile.displayName, avatarEmoji: profile.avatarEmoji, avatarColor: profile.avatarColor, avatarUrl: profile.avatarUrl, bio: profile.bio, instagram: profile.instagram }} />}
         <div className="mt-6 grid grid-cols-3 gap-3">
           {[["Yorum", reviewCount], ["Faydalı oy", helpfulTotal], ["Doğrulanmış", verifiedCount]].map(([label, n]) => (
             <div key={label as string} className="rounded bg-surface p-4 text-center border border-ink">

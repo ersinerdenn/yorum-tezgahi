@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EMOJIS, VIP_EMOJIS, COLORS, VIP_COLORS } from "@/lib/profile";
 
-export default function EditProfile({ current, founder }: { current: { displayName: string; avatarEmoji: string | null; avatarColor: string | null; bio: string | null; instagram: string | null }; founder: boolean }) {
+export default function EditProfile({ current, founder }: { current: { displayName: string; avatarEmoji: string | null; avatarColor: string | null; avatarUrl: string | null; bio: string | null; instagram: string | null }; founder: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(current.displayName);
@@ -14,6 +14,8 @@ export default function EditProfile({ current, founder }: { current: { displayNa
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [confirmDel, setConfirmDel] = useState(false);
+  const [photo, setPhoto] = useState(current.avatarUrl);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const maxBio = founder ? 500 : 160;
   const emojis = founder ? [...EMOJIS, ...VIP_EMOJIS] : EMOJIS;
   const colors = founder ? { ...COLORS, ...VIP_COLORS } : COLORS;
@@ -25,6 +27,24 @@ export default function EditProfile({ current, founder }: { current: { displayNa
     setLoading(false);
     if (!res.ok) { const d = await res.json().catch(() => ({})); setError(d.error || "Kaydedilemedi."); return; }
     setOpen(false); router.refresh();
+  }
+
+  async function uploadPhoto(file: File | undefined) {
+    if (!file) return;
+    setError(""); setPhotoBusy(true);
+    const fd = new FormData(); fd.append("file", file);
+    const res = await fetch("/api/profile/avatar", { method: "POST", body: fd });
+    setPhotoBusy(false);
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { setError(d.error || "Fotoğraf yüklenemedi."); return; }
+    setPhoto(d.url); router.refresh();
+  }
+  async function removePhoto() {
+    setError(""); setPhotoBusy(true);
+    const res = await fetch("/api/profile/avatar", { method: "DELETE" });
+    setPhotoBusy(false);
+    if (!res.ok) { setError("Fotoğraf kaldırılamadı."); return; }
+    setPhoto(null); router.refresh();
   }
 
   async function deleteAccount() {
@@ -41,7 +61,20 @@ export default function EditProfile({ current, founder }: { current: { displayNa
   return (
     <div className="mt-4">
       <form onSubmit={save} className="rounded bg-surface p-5 card-shadow">
-        <label className={`${label} mt-0`}>Avatar</label>
+        <label className={`${label} mt-0`}>Profil fotoğrafı</label>
+        <div className="flex flex-wrap items-center gap-3">
+          {photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="Profil fotoğrafın" className="h-16 w-16 rounded-full border border-line object-cover" />
+          )}
+          <label className="btn-grad cursor-pointer rounded-full px-4 py-2 text-sm font-bold hover:opacity-90">
+            {photoBusy ? "Yükleniyor…" : "📷 Fotoğraf yükle"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={photoBusy} className="hidden" onChange={(e) => { uploadPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+          {photo && <button type="button" disabled={photoBusy} onClick={removePhoto} className="rounded-full border border-rust px-4 py-2 text-sm font-semibold text-rust hover:bg-rust/10 disabled:opacity-50">Fotoğrafı kaldır</button>}
+        </div>
+        <p className="mt-1.5 text-xs text-steelLight">JPG, PNG veya WebP · en fazla 2 MB · daire içine ortalanır. Fotoğraf yoksa aşağıdaki emoji avatarın görünür.</p>
+        <label className={label}>Emoji avatar</label>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setEmoji("")} className={`h-10 w-10 rounded border text-xs ${!emoji ? "border-amber" : "border-line"} text-steel`}>Aa</button>
           {emojis.map((em) => (<button type="button" key={em} onClick={() => setEmoji(em)} className={`h-10 w-10 rounded border text-xl ${emoji === em ? "border-amber ring-2 ring-amber/40" : "border-line"} ${VIP_EMOJIS.includes(em) ? "bg-amber/10" : ""}`}>{em}</button>))}
