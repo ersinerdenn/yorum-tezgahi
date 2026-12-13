@@ -2,17 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --paper: 245 243 255;
+  --surface: 255 255 255;
+  --ink: 59 42 92;
+  --steel: 139 127 168;
+  --steelLight: 176 168 199;
+  --amber: 124 58 237;
+  --amberSoft: 243 232 255;
+  --teal: 5 150 105;
+  --rust: 220 38 38;
+  --line: 234 227 247;
+  --bg-from: #FDF4FF;
+  --bg-to: #F5F3FF;
+  --logo-text: #0F172A;
+  color-scheme: light;
+}
+html.dark {
+  --paper: 24 19 38;
+  --surface: 36 30 56;
+  --ink: 237 231 250;
+  --steel: 169 159 196;
+  --steelLight: 126 117 153;
+  --amber: 167 139 250;
+  --amberSoft: 52 40 82;
+  --teal: 52 211 153;
+  --rust: 248 113 113;
+  --line: 56 48 84;
+  --bg-from: #1B1530;
+  --bg-to: #14101F;
+  --logo-text: #F1EAFE;
+  color-scheme: dark;
+}
+
 body {
-  background: linear-gradient(180deg, #FDF4FF 0%, #F5F3FF 100%);
+  background: linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
   background-attachment: fixed;
-  color: #3B2A5C;
+  color: rgb(var(--ink));
 }
 .rating-pill {
-  background: #F3E8FF;
-  color: #7C3AED;
+  background: rgb(var(--amberSoft));
+  color: rgb(var(--amber));
   border-radius: 9999px;
   font-weight: 700;
 }
-.focus-ring:focus-visible { outline: 2px solid #7C3AED; outline-offset: 2px; }
+.focus-ring:focus-visible { outline: 2px solid rgb(var(--amber)); outline-offset: 2px; }
 .card-shadow { box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08); }
+html.dark .card-shadow { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.logo-text { fill: var(--logo-text); }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
