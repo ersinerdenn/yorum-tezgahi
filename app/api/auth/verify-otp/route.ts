@@ -23,10 +23,11 @@ export async function POST(req: NextRequest) {
   await prisma.otpCode.update({ where: { id: otp.id }, data: { consumed: true } });
 
   let user = await prisma.user.findUnique({ where: { emailHash } });
+  const isNew = !user;
   if (!user) user = await prisma.user.create({ data: { emailHash, displayName: `Üye${Math.floor(1000 + Math.random() * 9000)}` } });
 
   const token = await createSessionToken(user.id);
-  const res = NextResponse.json({ ok: true });
+  const res = NextResponse.json({ ok: true, isNew });
   res.cookies.set(SESSION_COOKIE, token, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
   return res;
 }
