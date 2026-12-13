@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import ProductThumb from "../../components/ProductThumb";
 import RatingTag from "../../components/RatingTag";
 
 export const revalidate = 0;
@@ -32,14 +33,15 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       </div>
       <section className="py-6">
         {products.length === 0 ? (
-          <div className="rounded-2xl bg-white p-6 text-sm text-steel shadow-sm">
+          <div className="rounded-2xl bg-surface p-6 text-sm text-steel shadow-sm">
             <p>Bu kategoride henüz ürün yok.</p>
-            <Link href={`/urun-ekle?kategori=${subcategory.slug}`} className="mt-3 inline-block rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity focus-ring">İlk ürünü sen ekle</Link>
+            <Link href={`/urun-ekle?kategori=${subcategory.slug}`} className="mt-3 inline-block rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 transition-opacity focus-ring">İlk ürünü sen ekle</Link>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
-              <Link key={p.slug} href={`/urun/${p.slug}`} className="rounded-3xl bg-white p-5 card-shadow transition-shadow hover:shadow-lg focus-ring">
+              <Link key={p.slug} href={`/urun/${p.slug}`} className="rounded-3xl bg-surface p-5 card-shadow transition-shadow hover:shadow-lg focus-ring">
+                <ProductThumb url={p.imageUrl} alt={`${p.brand} ${p.model}`} />
                 <p className="text-xs font-medium text-steelLight">{p.brand}</p>
                 <h3 className="mt-1 font-semibold text-ink">{p.model}</h3>
                 <div className="mt-3 flex items-center gap-2">
