@@ -21,8 +21,8 @@ export default function EditName({ current }: { current: string }) {
   if (!open) return <button onClick={() => setOpen(true)} className="mt-3 text-sm font-medium text-amber hover:underline">Adı değiştir</button>;
   return (
     <form onSubmit={save} className="mt-3 flex flex-wrap items-center gap-2">
-      <input required minLength={2} maxLength={30} value={name} onChange={(e) => setName(e.target.value)} className="rounded-xl bg-paper px-3 py-2 text-sm text-ink outline-none focus-ring" />
-      <button type="submit" disabled={loading} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 disabled:opacity-50">{loading ? "Kaydediliyor…" : "Kaydet"}</button>
+      <input required minLength={2} maxLength={30} value={name} onChange={(e) => setName(e.target.value)} className="rounded bg-paper px-3 py-2 text-sm text-ink outline-none focus-ring" />
+      <button type="submit" disabled={loading} className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 disabled:opacity-50">{loading ? "Kaydediliyor…" : "Kaydet"}</button>
       <button type="button" onClick={() => { setOpen(false); setName(current); }} className="px-2 text-sm text-steel hover:text-ink">Vazgeç</button>
       {error && <p className="w-full text-sm text-rust">{error}</p>}
     </form>

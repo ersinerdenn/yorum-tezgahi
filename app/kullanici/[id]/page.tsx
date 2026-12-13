@@ -39,7 +39,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
         {isMe && <EditName current={profile.displayName} />}
         <div className="mt-6 grid grid-cols-3 gap-3">
           {[["Yorum", reviewCount], ["Faydalı oy", helpfulTotal], ["Doğrulanmış", verifiedCount]].map(([label, n]) => (
-            <div key={label as string} className="rounded-2xl bg-surface p-4 text-center shadow-sm">
+            <div key={label as string} className="rounded bg-surface p-4 text-center border border-ink">
               <p className="text-2xl font-extrabold text-ink">{n}</p>
               <p className="text-xs text-steelLight">{label}</p>
             </div>
@@ -50,11 +50,11 @@ export default async function UserPage({ params }: { params: { id: string } }) {
       <section className="border-t border-line py-8">
         <h2 className="mb-5 text-lg font-bold text-ink">Yorumlar</h2>
         {reviewCount === 0 ? (
-          <p className="rounded-2xl bg-surface p-6 text-sm text-steel shadow-sm">Henüz yorum yazılmamış.{isMe && <> <Link href="/kategoriler" className="font-medium text-amber underline">Bir ürün seçip ilk yorumunu yaz.</Link></>}</p>
+          <p className="rounded bg-surface p-6 text-sm text-steel border border-ink">Henüz yorum yazılmamış.{isMe && <> <Link href="/kategoriler" className="font-medium text-amber underline">Bir ürün seçip ilk yorumunu yaz.</Link></>}</p>
         ) : (
           <div className="space-y-4">
             {profile.reviews.map((r) => (
-              <Link key={r.id} href={`/urun/${r.product.slug}`} className="block rounded-3xl bg-surface p-5 card-shadow transition-shadow hover:shadow-lg focus-ring">
+              <Link key={r.id} href={`/urun/${r.product.slug}`} className="block rounded bg-surface p-5 card-shadow transition-shadow hover:bg-amberSoft focus-ring">
                 <p className="text-xs font-medium text-steelLight">{r.product.brand} {r.product.model}</p>
                 <div className="mt-1 flex items-center gap-3"><RatingTag score={r.overallRating} size="sm" /><h3 className="font-semibold text-ink">{r.title}</h3></div>
                 <p className="mt-2 line-clamp-3 text-sm text-ink">{r.body}</p>
