@@ -9,7 +9,7 @@ import EditName from "./EditName";
 export const revalidate = 0;
 export const metadata: Metadata = { title: "Kullanıcı profili", robots: { index: false } };
 
-export default async function UserPage({ params }: { params: { id: string } }) {
+export default async function UserPage({ params, searchParams }: { params: { id: string }; searchParams: { yeni?: string } }) {
   const [profile, me] = await Promise.all([
     prisma.user.findUnique({
       where: { id: params.id },
@@ -28,6 +28,12 @@ export default async function UserPage({ params }: { params: { id: string } }) {
   return (
     <main className="mx-auto max-w-3xl px-6 pb-24">
       <div className="pt-10 pb-8">
+        {isMe && searchParams.yeni && (
+          <div className="mb-6 rounded border border-line bg-surface p-4 text-sm text-ink">
+            <p className="font-semibold">Hoş geldin! 🎉</p>
+            <p className="mt-1 text-steel">Sana otomatik bir isim verdik: <strong className="text-ink">{profile.displayName}</strong>. Yorumlarında bu isim görünecek; istersen aşağıdan &quot;Adı değiştir&quot; ile istediğin gibi değiştirebilirsin.</p>
+          </div>
+        )}
         <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">{isMe ? "Profilim" : "Kullanıcı"}</p>
         <div className="mt-2 flex items-center gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amberSoft text-2xl font-extrabold text-amber">{profile.displayName.charAt(0).toUpperCase()}</div>
