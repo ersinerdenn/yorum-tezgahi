@@ -37,7 +37,7 @@ export default function GirisForm() {
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ornek@eposta.com" className="mt-1 w-full rounded bg-paper px-3 py-2.5 text-sm outline-none focus-ring" />
         </div>
         {error && <p className="text-sm text-rust">{error}</p>}
-        <button type="submit" disabled={loading} className="w-full rounded bg-ink px-4 py-2.5 font-medium text-paper transition-opacity hover:opacity-90 disabled:opacity-50">{loading ? "Gönderiliyor…" : "Doğrulama kodu gönder"}</button>
+        <button type="submit" disabled={loading} className="btn-grad w-full rounded-full px-4 py-2.5 font-bold transition-opacity hover:opacity-90 disabled:opacity-50">{loading ? "Gönderiliyor…" : "Doğrulama kodu gönder"}</button>
       </form>
     );
   }
@@ -54,7 +54,7 @@ export default function GirisForm() {
         <input type="text" value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ör. Ahmet K." className="mt-1 w-full rounded bg-paper px-3 py-2.5 text-sm outline-none focus-ring" />
       </div>
       {error && <p className="text-sm text-rust">{error}</p>}
-      <button type="submit" disabled={loading} className="w-full rounded bg-ink px-4 py-2.5 font-medium text-paper transition-opacity hover:opacity-90 disabled:opacity-50">{loading ? "Kontrol ediliyor…" : "Giriş yap"}</button>
+      <button type="submit" disabled={loading} className="btn-grad w-full rounded-full px-4 py-2.5 font-bold transition-opacity hover:opacity-90 disabled:opacity-50">{loading ? "Kontrol ediliyor…" : "Giriş yap"}</button>
       <button type="button" onClick={() => setStep("email")} className="w-full text-center text-xs text-steel hover:text-ink">E-postayı değiştir</button>
     </form>
   );
