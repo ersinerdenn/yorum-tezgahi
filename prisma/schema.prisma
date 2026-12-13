@@ -14,6 +14,7 @@ model User {
   createdAt   DateTime @default(now())
   avatarEmoji String?
   avatarColor String?
+  avatarUrl   String?
   bio         String?
   instagram   String?
   deletedAt   DateTime?
