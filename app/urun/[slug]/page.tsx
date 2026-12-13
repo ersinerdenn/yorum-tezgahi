@@ -54,10 +54,10 @@ export default async function ProductPage({
 
   const authorRows = await prisma.user.findMany({
     where: { id: { in: Array.from(new Set(product.reviews.map((r) => r.userId))) } },
-    select: { id: true, emailHash: true, avatarEmoji: true, avatarColor: true, reviews: { select: { _count: { select: { helpfuls: true } } } } },
+    select: { id: true, emailHash: true, avatarEmoji: true, avatarColor: true, avatarUrl: true, reviews: { select: { _count: { select: { helpfuls: true } } } } },
   });
   const authors = Object.fromEntries(authorRows.map((a) => [a.id, {
-    emoji: a.avatarEmoji, color: a.avatarColor,
+    emoji: a.avatarEmoji, color: a.avatarColor, url: a.avatarUrl,
     level: getLevel(a.reviews.length, a.reviews.reduce((s, r) => s + r._count.helpfuls, 0), isAdminUser(a)).key,
   }]));
 
