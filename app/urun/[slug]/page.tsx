@@ -10,6 +10,7 @@ import ReviewForm from "./ReviewForm";
 import ReviewItem from "./ReviewItem";
 import ReviewFilters from "./ReviewFilters";
 import AddPhoto from "./AddPhoto";
+import ComparePicker from "../../components/ComparePicker";
 
 export const revalidate = 0;
 
@@ -41,6 +42,14 @@ export default async function ProductPage({
   ]);
 
   if (!product) notFound();
+
+  const siblings = await prisma.product.findMany({
+    where: { subcategoryId: product.subcategoryId, NOT: { id: product.id } },
+    include: { _count: { select: { reviews: true } } },
+    orderBy: { createdAt: "desc" },
+    take: 100,
+  });
+  const compareItems = siblings.map((p) => ({ slug: p.slug, label: `${p.brand} ${p.model}`, reviewCount: p._count.reviews }));
 
   const reviewCount = product.reviews.length;
   const avgRating = reviewCount > 0 ? product.reviews.reduce((s, r) => s + r.overallRating, 0) / reviewCount : 0;
@@ -85,9 +94,12 @@ export default async function ProductPage({
         )}
         <p className="mt-4 text-xs font-medium text-steelLight">{product.brand}</p>
         <h1 className="mt-1 text-3xl font-extrabold text-ink sm:text-4xl">{product.model}</h1>
-        <div className="mt-4 flex items-center gap-3">
-          <RatingTag score={avgRating} size="lg" />
-          <span className="text-sm text-steel">{reviewCount} yorum</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <RatingTag score={avgRating} size="lg" />
+            <span className="text-sm text-steel">{reviewCount} yorum</span>
+          </div>
+          <ComparePicker items={compareItems} current={[product.slug]} />
         </div>
         {user && (!product.imageUrl || isAdminUser(user)) && <AddPhoto productId={product.id} />}
       </div>
