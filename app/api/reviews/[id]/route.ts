@@ -42,6 +42,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
   if (existing.userId !== user.id && !isAdminUser(user)) return NextResponse.json({ error: "Bu yorum sana ait değil." }, { status: 403 });
 
   await prisma.reviewMetricScore.deleteMany({ where: { reviewId: params.id } });
+  await prisma.reviewHelpful.deleteMany({ where: { reviewId: params.id } });
   await prisma.review.delete({ where: { id: params.id } });
   return NextResponse.json({ ok: true });
 }
