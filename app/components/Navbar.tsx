@@ -25,7 +25,7 @@ export default async function Navbar() {
               <LogoutButton />
             </div>
           ) : (
-            <Link href="/giris" className="rounded bg-ink px-4 py-2 font-semibold text-paper hover:opacity-90 transition-opacity focus-ring">Giriş yap</Link>
+            <Link href="/giris" className="btn-grad rounded-full px-5 py-2 font-bold hover:opacity-90 transition-opacity focus-ring">Giriş yap</Link>
           )}
           <ThemeToggle />
         </nav>

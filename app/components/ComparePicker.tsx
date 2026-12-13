@@ -16,7 +16,7 @@ export default function ComparePicker({ items, current, buttonLabel = "⇄ Karş
         {buttonLabel}
       </button>
       {open && (
-        <div className="absolute right-0 z-10 mt-2 w-72 rounded border border-ink bg-surface p-3">
+        <div className="absolute right-0 z-10 mt-2 w-72 rounded border border-ink bg-paper p-3">
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ürün ara…" className="w-full rounded border border-line bg-transparent px-3 py-2 text-sm outline-none" />
           <div className="mt-2 max-h-64 overflow-auto">
             {items.length === 0 ? (
