@@ -3,6 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import RatingTag from "../../components/RatingTag";
+import { Avatar, LevelBadge } from "../../components/Avatar";
+import type { LevelKey } from "@/lib/profile";
 
 type Metric = { key: string; label: string };
 type MetricScoreRow = { id: string; key: string; score: number };
@@ -11,6 +13,7 @@ type ReviewData = {
   verifiedPurchase: boolean; receiptUrl: string | null; createdAt: string;
   user: { displayName: string }; metricScores: MetricScoreRow[];
   helpfulCount: number; userId: string; userVoted: boolean;
+  author?: { emoji: string | null; color: string | null; level: LevelKey };
 };
 
 export default function ReviewItem({ review, metricSchema, isOwner, loggedIn }: { review: ReviewData; metricSchema: Metric[]; isOwner: boolean; loggedIn: boolean }) {
@@ -108,7 +111,14 @@ export default function ReviewItem({ review, metricSchema, isOwner, loggedIn }: 
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-steelLight">
-        <span><Link href={`/kullanici/${review.userId}`} className="font-medium text-steel hover:text-ink">{review.user.displayName}</Link>{review.usageDuration ? ` — ${review.usageDuration}` : ""}</span>
+        <span className="flex items-center gap-2">
+          {review.author && <Avatar emoji={review.author.emoji} color={review.author.color} name={review.user.displayName} level={review.author.level} size={26} />}
+          <span>
+            {review.user.displayName === "Silinmiş üye" ? <span className="font-medium text-steelLight">{review.user.displayName}</span> : <Link href={`/kullanici/${review.userId}`} className="font-medium text-steel hover:text-ink">{review.user.displayName}</Link>}
+            {review.author && <LevelBadge level={review.author.level} />}
+            {review.usageDuration ? ` — ${review.usageDuration}` : ""}
+          </span>
+        </span>
         <div className="flex items-center gap-3">
           <span>{new Date(review.createdAt).toLocaleDateString("tr-TR")}</span>
           {!isOwner && (<button onClick={toggleHelpful} disabled={voting} aria-pressed={voted} className={`rounded px-3 py-1 font-medium transition-colors disabled:opacity-50 ${voted ? "bg-amberSoft text-amber" : "bg-paper text-steel hover:text-ink"}`}>👍 Faydalı{helpful > 0 ? ` (${helpful})` : ""}</button>)}

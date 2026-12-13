@@ -10,6 +10,7 @@ import ReviewForm from "./ReviewForm";
 import ReviewItem from "./ReviewItem";
 import ReviewFilters from "./ReviewFilters";
 import AddPhoto from "./AddPhoto";
+import { getLevel } from "@/lib/profile";
 import ComparePicker from "../../components/ComparePicker";
 
 export const revalidate = 0;
@@ -50,6 +51,15 @@ export default async function ProductPage({
     take: 100,
   });
   const compareItems = siblings.map((p) => ({ slug: p.slug, label: `${p.brand} ${p.model}`, reviewCount: p._count.reviews }));
+
+  const authorRows = await prisma.user.findMany({
+    where: { id: { in: Array.from(new Set(product.reviews.map((r) => r.userId))) } },
+    select: { id: true, emailHash: true, avatarEmoji: true, avatarColor: true, reviews: { select: { _count: { select: { helpfuls: true } } } } },
+  });
+  const authors = Object.fromEntries(authorRows.map((a) => [a.id, {
+    emoji: a.avatarEmoji, color: a.avatarColor,
+    level: getLevel(a.reviews.length, a.reviews.reduce((s, r) => s + r._count.helpfuls, 0), isAdminUser(a)).key,
+  }]));
 
   const reviewCount = product.reviews.length;
   const avgRating = reviewCount > 0 ? product.reviews.reduce((s, r) => s + r.overallRating, 0) / reviewCount : 0;
@@ -122,7 +132,7 @@ export default async function ProductPage({
             ) : (
               <div className="mt-6 space-y-4">
                 {visibleReviews.map((r) => (
-                  <ReviewItem key={r.id} review={{ ...r, createdAt: r.createdAt.toISOString(), helpfulCount: r.helpfuls.length, userId: r.userId, userVoted: user ? r.helpfuls.some((h) => h.userId === user.id) : false }} metricSchema={metricSchema} isOwner={user?.id === r.userId} loggedIn={Boolean(user)} />
+                  <ReviewItem key={r.id} review={{ ...r, createdAt: r.createdAt.toISOString(), helpfulCount: r.helpfuls.length, userId: r.userId, author: authors[r.userId], userVoted: user ? r.helpfuls.some((h) => h.userId === user.id) : false }} metricSchema={metricSchema} isOwner={user?.id === r.userId} loggedIn={Boolean(user)} />
                 ))}
               </div>
             )}
