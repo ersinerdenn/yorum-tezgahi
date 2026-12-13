@@ -45,11 +45,11 @@ export default function ReviewForm({ productSlug, metricSchema }: { productSlug:
   if (!open) return <button onClick={() => setOpen(true)} className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 transition-opacity focus-ring">Yorum yaz</button>;
 
   return (
-    <form onSubmit={submit} className="mt-6 space-y-5 rounded bg-surface p-6 card-shadow">
+    <form onSubmit={submit} className="mt-6 w-full basis-full space-y-5 rounded bg-surface p-6 card-shadow">
       <div>
         <label className="text-xs font-semibold uppercase tracking-wide text-steel">Genel puan</label>
         <div className="mt-2 flex gap-2">
-          {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setOverallRating(n)} className={`h-9 w-9 rounded text-sm font-medium transition-colors ${overallRating === n ? "bg-ink text-paper" : "bg-paper text-steel"}`}>{n}</button>))}
+          {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setOverallRating(n)} className={`h-9 w-9 rounded text-sm font-medium transition-colors ${overallRating === n ? "btn-grad" : "bg-paper text-steel"}`}>{n}</button>))}
         </div>
       </div>
       <div>
@@ -72,7 +72,7 @@ export default function ReviewForm({ productSlug, metricSchema }: { productSlug:
               <div key={m.key} className="flex items-center justify-between gap-4">
                 <span className="text-sm text-ink">{m.label}</span>
                 <div className="flex gap-1">
-                  {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setMetricScores((s) => ({ ...s, [m.key]: n }))} className={`h-7 w-7 rounded text-xs font-medium transition-colors ${metricScores[m.key] === n ? "bg-ink text-paper" : "bg-paper text-steel"}`}>{n}</button>))}
+                  {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setMetricScores((s) => ({ ...s, [m.key]: n }))} className={`h-7 w-7 rounded text-xs font-medium transition-colors ${metricScores[m.key] === n ? "btn-grad" : "bg-paper text-steel"}`}>{n}</button>))}
                 </div>
               </div>
             ))}
@@ -86,7 +86,7 @@ export default function ReviewForm({ productSlug, metricSchema }: { productSlug:
         {receiptFile && <p className="mt-2 text-xs text-teal">✓ {receiptFile.name} seçildi</p>}
       </div>
       <div className="flex gap-3">
-        <button type="submit" disabled={loading} className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 disabled:opacity-50">{loading ? "Gönderiliyor…" : "Yorumu paylaş"}</button>
+        <button type="submit" disabled={loading} className="btn-grad rounded-full px-5 py-2 text-sm font-bold hover:opacity-90 disabled:opacity-50">{loading ? "Gönderiliyor…" : "Yorumu paylaş"}</button>
         <button type="button" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-steel hover:text-ink">Vazgeç</button>
       </div>
     </form>
