@@ -27,9 +27,12 @@ export default async function CategoryPage({ params }: { params: { slug: string 
 
   return (
     <main className="mx-auto max-w-5xl px-6 pb-24">
-      <div className="pt-10 pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">Kategori</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-ink">{subcategory.name}</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4 pt-10 pb-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">Kategori</p>
+          <h1 className="mt-1 text-3xl font-extrabold text-ink">{subcategory.name}</h1>
+        </div>
+        <Link href={`/urun-ekle?kategori=${subcategory.slug}`} className="btn-grad rounded-full px-5 py-2.5 text-sm font-bold text-white focus-ring">＋ Ürün ekle</Link>
       </div>
       <section className="py-6">
         {products.length === 0 ? (
@@ -50,6 +53,11 @@ export default async function CategoryPage({ params }: { params: { slug: string 
                 </div>
               </Link>
             ))}
+            <Link href={`/urun-ekle?kategori=${subcategory.slug}`} className="flex min-h-[120px] flex-col items-center justify-center rounded border border-dashed border-steelLight/50 p-5 text-center text-sm text-steel transition-colors hover:bg-amberSoft focus-ring">
+              <span className="text-2xl leading-none">＋</span>
+              <span className="mt-2 font-semibold text-ink">Aradığın ürün yok mu?</span>
+              <span className="mt-1 text-xs text-steelLight">Tezgaha sen ekle</span>
+            </Link>
           </div>
         )}
       </section>
