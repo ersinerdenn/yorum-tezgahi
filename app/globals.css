@@ -3,51 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --paper: 245 243 255;
+  --paper: 250 247 240;
   --surface: 255 255 255;
-  --ink: 59 42 92;
-  --steel: 139 127 168;
-  --steelLight: 176 168 199;
-  --amber: 124 58 237;
-  --amberSoft: 243 232 255;
-  --teal: 5 150 105;
-  --rust: 220 38 38;
-  --line: 234 227 247;
-  --bg-from: #FDF4FF;
-  --bg-to: #F5F3FF;
-  --logo-text: #0F172A;
+  --ink: 28 25 23;
+  --steel: 120 113 108;
+  --steelLight: 168 162 158;
+  --amber: 180 83 9;
+  --amberSoft: 254 243 199;
+  --teal: 4 120 87;
+  --rust: 185 28 28;
+  --line: 214 211 205;
+  --hl: #FBBF24;
   color-scheme: light;
 }
 html.dark {
-  --paper: 24 19 38;
-  --surface: 36 30 56;
-  --ink: 237 231 250;
-  --steel: 169 159 196;
-  --steelLight: 126 117 153;
-  --amber: 167 139 250;
-  --amberSoft: 52 40 82;
+  --paper: 20 18 16;
+  --surface: 31 28 25;
+  --ink: 245 240 230;
+  --steel: 168 162 158;
+  --steelLight: 120 113 108;
+  --amber: 251 191 36;
+  --amberSoft: 61 47 16;
   --teal: 52 211 153;
   --rust: 248 113 113;
-  --line: 56 48 84;
-  --bg-from: #1B1530;
-  --bg-to: #14101F;
-  --logo-text: #F1EAFE;
+  --line: 60 56 52;
+  --hl: rgba(251, 191, 36, 0.35);
   color-scheme: dark;
 }
 
-body {
-  background: linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
-  background-attachment: fixed;
-  color: rgb(var(--ink));
-}
-.rating-pill {
-  background: rgb(var(--amberSoft));
-  color: rgb(var(--amber));
-  border-radius: 9999px;
-  font-weight: 700;
-}
+body { background: rgb(var(--paper)); color: rgb(var(--ink)); }
+h1 { font-family: Fraunces, Georgia, serif; letter-spacing: -0.02em; }
+.hl { background: linear-gradient(transparent 62%, var(--hl) 62%); }
+.rating-pill { background: #FBBF24; color: #1C1917; border-radius: 3px; font-weight: 700; }
 .focus-ring:focus-visible { outline: 2px solid rgb(var(--amber)); outline-offset: 2px; }
-.card-shadow { box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08); }
-html.dark .card-shadow { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
-.logo-text { fill: var(--logo-text); }
+.card-shadow { border: 1px solid rgb(var(--ink)); }
+.logo-text { fill: #0F172A; }
+html.dark .logo-text { fill: #F5F0E6; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
