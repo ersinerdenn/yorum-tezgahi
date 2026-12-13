@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, SESSION_COOKIE } from "@/lib/session";
 import { isAdminUser } from "@/lib/admin";
+import { del } from "@vercel/blob";
 import { EMOJIS, VIP_EMOJIS, COLORS, VIP_COLORS, normalizeInstagram } from "@/lib/profile";
 
 const schema = z.object({
@@ -48,9 +49,10 @@ export async function DELETE() {
     prisma.reviewHelpful.deleteMany({ where: { userId: user.id } }),
     prisma.user.update({
       where: { id: user.id },
-      data: { displayName: "Silinmiş üye", emailHash: `silinmis_${user.id}_${Date.now()}`, avatarEmoji: null, avatarColor: null, bio: null, instagram: null, deletedAt: new Date() },
+      data: { displayName: "Silinmiş üye", emailHash: `silinmis_${user.id}_${Date.now()}`, avatarEmoji: null, avatarColor: null, avatarUrl: null, bio: null, instagram: null, deletedAt: new Date() },
     }),
   ]);
+  if (user.avatarUrl?.includes("blob.vercel-storage.com")) { try { await del(user.avatarUrl); } catch {} }
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, "", { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 0 });
   return res;
