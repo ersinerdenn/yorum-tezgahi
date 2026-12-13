@@ -12,6 +12,11 @@ model User {
   emailHash   String   @unique
   displayName String
   createdAt   DateTime @default(now())
+  avatarEmoji String?
+  avatarColor String?
+  bio         String?
+  instagram   String?
+  deletedAt   DateTime?
 
   reviews  Review[]
   otpCodes OtpCode[]
