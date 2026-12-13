@@ -7,7 +7,7 @@ const config: Config = {
     extend: {
       colors: {
         paper: v("paper"),
-        surface: v("surface"),
+        surface: "var(--surface)",
         ink: v("ink"),
         steel: v("steel"),
         steelLight: v("steelLight"),
@@ -17,7 +17,8 @@ const config: Config = {
         rust: v("rust"),
         line: v("line"),
       },
-      fontFamily: { display: ["Inter", "sans-serif"], body: ["Inter", "sans-serif"], mono: ["Inter", "sans-serif"] },
+      borderRadius: { DEFAULT: "0.875rem" },
+      fontFamily: { display: ["Space Grotesk", "Inter", "sans-serif"], body: ["Space Grotesk", "Inter", "sans-serif"], mono: ["Space Grotesk", "Inter", "sans-serif"] },
     },
   },
   plugins: [],
