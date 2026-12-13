@@ -25,7 +25,8 @@ export default function GirisForm() {
     const res = await fetch("/api/auth/verify-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, code }) });
     setLoading(false);
     if (!res.ok) { const data = await res.json().catch(() => ({})); setError(data.error || "Kod doğrulanamadı."); return; }
-    router.push("/"); router.refresh();
+    const data = await res.json().catch(() => ({}));
+    router.push(data.isNew ? "/profil?yeni=1" : "/"); router.refresh();
   }
 
   if (step === "email") {
