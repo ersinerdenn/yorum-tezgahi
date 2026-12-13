@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import ProductThumb from "./components/ProductThumb";
 import RatingTag from "./components/RatingTag";
+import CategoryRow from "./components/CategoryRow";
 
 export const revalidate = 0;
 
@@ -36,22 +37,16 @@ export default async function HomePage() {
         <h2 className="mb-5 text-sm font-bold uppercase tracking-wide text-steel">Kategoriler</h2>
         <div className="space-y-7">
           {categories.map((cat) => (
-            <div key={cat.slug}>
-              <div className="mb-3 flex items-baseline justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wide text-steelLight">{cat.name}</p>
-                {cat.subcategories.length > 6 && <Link href="/kategoriler" className="text-xs font-medium text-amber hover:underline">Tümünü gör ({cat.subcategories.length})</Link>}
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {cat.subcategories.slice(0, 6).map((c) => (
-                  <Link key={c.slug} href={`/kategori/${c.slug}`} className="rounded bg-surface p-4 text-center border border-ink transition-shadow hover:bg-amberSoft focus-ring">
-                    <p className="font-semibold text-ink">{c.name}</p>
-                    <p className="mt-0.5 text-xs text-steelLight">{c._count.products} ürün</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <CategoryRow
+              key={cat.slug}
+              name={cat.name}
+              items={[...cat.subcategories]
+                .sort((x, y) => y._count.products - x._count.products || x.name.localeCompare(y.name, "tr"))
+                .map((c) => ({ slug: c.slug, name: c.name, count: c._count.products }))}
+            />
           ))}
         </div>
+        <Link href="/kategoriler" className="mt-6 block text-sm font-medium text-amber hover:underline">Tüm kategorileri gör →</Link>
       </section>
 
       <section className="py-8">
