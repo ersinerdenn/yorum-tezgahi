@@ -28,7 +28,7 @@ export default async function CategoriesPage() {
             <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-steel">{cat.name}</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {cat.subcategories.map((c) => (
-                <Link key={c.slug} href={`/kategori/${c.slug}`} className="rounded-2xl bg-white p-4 text-center shadow-sm transition-shadow hover:shadow-md focus-ring">
+                <Link key={c.slug} href={`/kategori/${c.slug}`} className="rounded-2xl bg-surface p-4 text-center shadow-sm transition-shadow hover:shadow-md focus-ring">
                   <p className="font-semibold text-ink">{c.name}</p>
                   <p className="mt-0.5 text-xs text-steelLight">{c._count.products} ürün</p>
                 </Link>
