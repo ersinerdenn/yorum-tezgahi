@@ -7,7 +7,6 @@ export default function GirisForm() {
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -23,7 +22,7 @@ export default function GirisForm() {
   async function verifyCode(e: React.FormEvent) {
     e.preventDefault();
     setError(""); setLoading(true);
-    const res = await fetch("/api/auth/verify-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, code, displayName }) });
+    const res = await fetch("/api/auth/verify-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, code }) });
     setLoading(false);
     if (!res.ok) { const data = await res.json().catch(() => ({})); setError(data.error || "Kod doğrulanamadı."); return; }
     router.push("/"); router.refresh();
@@ -49,10 +48,7 @@ export default function GirisForm() {
         <label className="text-xs font-semibold uppercase tracking-wide text-steel">Doğrulama kodu</label>
         <input type="text" required inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="000000" className="mt-1 w-full rounded bg-paper px-3 py-2.5 text-center text-lg tracking-[0.5em] outline-none focus-ring" />
       </div>
-      <div>
-        <label className="text-xs font-semibold uppercase tracking-wide text-steel">Görünen adın <span className="text-steelLight normal-case">(isteğe bağlı)</span></label>
-        <input type="text" value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ör. Ahmet K." className="mt-1 w-full rounded bg-paper px-3 py-2.5 text-sm outline-none focus-ring" />
-      </div>
+
       {error && <p className="text-sm text-rust">{error}</p>}
       <button type="submit" disabled={loading} className="btn-grad w-full rounded-full px-4 py-2.5 font-bold transition-opacity hover:opacity-90 disabled:opacity-50">{loading ? "Kontrol ediliyor…" : "Giriş yap"}</button>
       <button type="button" onClick={() => setStep("email")} className="w-full text-center text-xs text-steel hover:text-ink">E-postayı değiştir</button>
