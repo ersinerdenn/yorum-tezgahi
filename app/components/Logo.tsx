@@ -12,7 +12,7 @@ export default function Logo({ className = "h-12" }: { className?: string }) {
         <circle cx="68" cy="22" r="4" fill="#F59E0B" />
       </g>
       <g transform="translate(120, 0)">
-        <text x="0" y="62" fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fontWeight="800" fontSize="42" fill="#0F172A" letterSpacing="-1">yorum</text>
+        <text x="0" y="62" fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fontWeight="800" fontSize="42" className="logo-text" letterSpacing="-1">yorum</text>
         <text x="135" y="62" fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fontWeight="400" fontSize="42" fill="#D97706" letterSpacing="1">TEZGAHI</text>
         <text x="2" y="88" fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fontWeight="500" fontSize="14" fill="#64748B" letterSpacing="3">.COM | FİKİR &amp; DEĞERLENDİRME ATÖLYESİ</text>
       </g>
