@@ -4,14 +4,14 @@ import { prisma } from "@/lib/prisma";
 import { hashEmail, compareCode, createSessionToken } from "@/lib/auth";
 import { SESSION_COOKIE } from "@/lib/session";
 
-const schema = z.object({ email: z.string().email(), code: z.string().length(6), displayName: z.string().min(2).max(40).optional() });
+const schema = z.object({ email: z.string().email(), code: z.string().length(6), });
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Geçersiz bilgi." }, { status: 400 });
 
-  const { email, code, displayName } = parsed.data;
+  const { email, code } = parsed.data;
   const emailHash = hashEmail(email);
 
   const otp = await prisma.otpCode.findFirst({ where: { emailHash, consumed: false, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } });
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   await prisma.otpCode.update({ where: { id: otp.id }, data: { consumed: true } });
 
   let user = await prisma.user.findUnique({ where: { emailHash } });
-  if (!user) user = await prisma.user.create({ data: { emailHash, displayName: displayName?.trim() || email.split("@")[0] } });
+  if (!user) user = await prisma.user.create({ data: { emailHash, displayName: `Üye${Math.floor(1000 + Math.random() * 9000)}` } });
 
   const token = await createSessionToken(user.id);
   const res = NextResponse.json({ ok: true });
