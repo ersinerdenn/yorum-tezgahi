@@ -2,41 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Neon Gece teması — varsayılan karanlık, açık mod da var */
 :root {
-  --paper: 250 247 240;
-  --surface: 255 255 255;
-  --ink: 28 25 23;
-  --steel: 120 113 108;
-  --steelLight: 168 162 158;
-  --amber: 180 83 9;
-  --amberSoft: 254 243 199;
+  --paper: 247 245 255;
+  --surface: rgb(255 255 255 / 0.8);
+  --ink: 30 16 64;
+  --steel: 98 84 140;
+  --steelLight: 140 128 175;
+  --amber: 109 40 217;
+  --amberSoft: 237 233 254;
   --teal: 4 120 87;
-  --rust: 185 28 28;
-  --line: 214 211 205;
-  --hl: #FBBF24;
+  --rust: 190 18 60;
+  --line: 221 214 245;
+  --grad: linear-gradient(90deg, #7c3aed, #db2777, #ea580c);
+  --glow1: rgb(124 58 237 / 0.22);
+  --glow2: rgb(236 72 153 / 0.18);
   color-scheme: light;
 }
 html.dark {
-  --paper: 20 18 16;
-  --surface: 31 28 25;
-  --ink: 245 240 230;
-  --steel: 168 162 158;
-  --steelLight: 120 113 108;
-  --amber: 251 191 36;
-  --amberSoft: 61 47 16;
+  --paper: 11 7 22;
+  --surface: rgb(255 255 255 / 0.07);
+  --ink: 245 243 255;
+  --steel: 169 155 224;
+  --steelLight: 130 118 180;
+  --amber: 167 139 250;
+  --amberSoft: 52 34 96;
   --teal: 52 211 153;
-  --rust: 248 113 113;
-  --line: 60 56 52;
-  --hl: rgba(251, 191, 36, 0.35);
+  --rust: 251 113 133;
+  --line: 58 46 94;
+  --grad: linear-gradient(90deg, #a78bfa, #f472b6, #fb923c);
+  --glow1: rgb(124 58 237 / 0.5);
+  --glow2: rgb(236 72 153 / 0.35);
   color-scheme: dark;
 }
 
-body { background: rgb(var(--paper)); color: rgb(var(--ink)); }
-h1 { font-family: Fraunces, Georgia, serif; letter-spacing: -0.02em; }
-.hl { background: linear-gradient(transparent 62%, var(--hl) 62%); }
-.rating-pill { background: #FBBF24; color: #1C1917; border-radius: 3px; font-weight: 700; }
+body { background: rgb(var(--paper)); color: rgb(var(--ink)); font-family: "Space Grotesk", Inter, system-ui, sans-serif; overflow-x: hidden; }
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%; }
+body::before { width: 640px; height: 640px; top: -220px; left: -160px; background: radial-gradient(var(--glow1), transparent 65%); }
+body::after { width: 580px; height: 580px; top: 120px; right: -180px; background: radial-gradient(var(--glow2), transparent 65%); }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.02em; }
+h1 { font-weight: 700; }
+.hl { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rating-pill { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; border-radius: 999px; font-weight: 700; }
+.btn-grad { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 0 22px rgb(168 85 247 / 0.45); }
 .focus-ring:focus-visible { outline: 2px solid rgb(var(--amber)); outline-offset: 2px; }
-.card-shadow { border: 1px solid rgb(var(--ink)); }
-.logo-text { fill: #0F172A; }
-html.dark .logo-text { fill: #F5F0E6; }
+.card-shadow { border: 1px solid rgb(var(--line)); }
+.logo-text { fill: #1E1040; }
+html.dark .logo-text { fill: #F5F3FF; }
+.logo-sub { fill: #8276b4; }
+
+/* Mevcut sınıfları yeni temaya bağlar */
+.border-ink { border-color: rgb(var(--line)); }
+.bg-surface { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.card-shadow, a.bg-surface, div.bg-surface { border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
