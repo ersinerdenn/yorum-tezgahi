@@ -56,3 +56,18 @@ html.dark .logo-text { fill: #F5F3FF; }
 .bg-surface { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .card-shadow, a.bg-surface, div.bg-surface { border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+/* Üye seviyeleri: avatar çerçeveleri ve rozetler */
+.fr { border-radius: 9999px; }
+.fr-mudavim { background: conic-gradient(#b45309, #f59e0b99, #b45309); }
+.fr-usta { background: conic-gradient(#e5e7eb, #9ca3af, #e5e7eb); }
+.fr-efsane { background: conic-gradient(#8b5cf6, #ec4899, #22d3ee, #8b5cf6); box-shadow: 0 0 22px rgb(168 85 247 / 0.45); }
+.fr-kurucu { background: conic-gradient(#fde68a, #f59e0b, #ec4899, #8b5cf6, #fde68a); box-shadow: 0 0 26px rgb(245 158 11 / 0.4); }
+.rz { display: inline-block; border-radius: 9999px; padding: 1px 9px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; margin-left: 6px; }
+.rz-mudavim { background: rgb(180 83 9 / 0.2); color: #b45309; border: 1px solid #b45309; }
+.rz-usta { background: rgb(156 163 175 / 0.2); color: #6b7280; border: 1px solid #9ca3af; }
+.rz-efsane { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; }
+.rz-kurucu { background: linear-gradient(90deg, #f59e0b, #ec4899); color: #fff; }
+html.dark .rz-mudavim { color: #fbbf6a; }
+html.dark .rz-usta { color: #e5e7eb; }
+.ig-btn { background: linear-gradient(45deg, #f59e0b, #ec4899 50%, #8b5cf6); color: #fff; }
