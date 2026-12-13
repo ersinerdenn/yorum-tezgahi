@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: BASE_URL, changeFrequency: "daily", priority: 1 },
+    { url: `${BASE_URL}/kategoriler`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE_URL}/gizlilik`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE_URL}/kosullar`, changeFrequency: "yearly", priority: 0.2 },
   ];
