@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import RatingTag from "../../components/RatingTag";
 
@@ -9,9 +10,10 @@ type ReviewData = {
   id: string; overallRating: number; title: string; body: string; usageDuration: string | null;
   verifiedPurchase: boolean; receiptUrl: string | null; createdAt: string;
   user: { displayName: string }; metricScores: MetricScoreRow[];
+  helpfulCount: number; userId: string; userVoted: boolean;
 };
 
-export default function ReviewItem({ review, metricSchema, isOwner }: { review: ReviewData; metricSchema: Metric[]; isOwner: boolean }) {
+export default function ReviewItem({ review, metricSchema, isOwner, loggedIn }: { review: ReviewData; metricSchema: Metric[]; isOwner: boolean; loggedIn: boolean }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -22,7 +24,20 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
   const [metricScores, setMetricScores] = useState<Record<string, number>>(
     Object.fromEntries(metricSchema.map((m) => [m.key, review.metricScores.find((s) => s.key === m.key)?.score ?? 5]))
   );
+  const [voted, setVoted] = useState(review.userVoted);
+  const [helpful, setHelpful] = useState(review.helpfulCount);
+  const [voting, setVoting] = useState(false);
   const [error, setError] = useState("");
+
+  async function toggleHelpful() {
+    if (!loggedIn) { router.push("/giris"); return; }
+    setVoting(true);
+    const res = await fetch(`/api/reviews/${review.id}/helpful`, { method: "POST" });
+    setVoting(false);
+    if (!res.ok) return;
+    const d = await res.json();
+    setVoted(d.voted); setHelpful(d.count);
+  }
   const [loading, setLoading] = useState(false);
 
   async function saveEdit(e: React.FormEvent) {
@@ -44,16 +59,16 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
 
   if (editing) {
     return (
-      <form onSubmit={saveEdit} className="space-y-5 rounded-3xl bg-white p-6 card-shadow">
+      <form onSubmit={saveEdit} className="space-y-5 rounded-3xl bg-surface p-6 card-shadow">
         <div>
           <label className="text-xs font-semibold uppercase tracking-wide text-steel">Genel puan</label>
           <div className="mt-2 flex gap-2">
-            {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setOverallRating(n)} className={`h-9 w-9 rounded-full text-sm font-medium transition-colors ${overallRating === n ? "bg-ink text-white" : "bg-[#F5F3FF] text-steel"}`}>{n}</button>))}
+            {[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setOverallRating(n)} className={`h-9 w-9 rounded-full text-sm font-medium transition-colors ${overallRating === n ? "bg-ink text-paper" : "bg-paper text-steel"}`}>{n}</button>))}
           </div>
         </div>
-        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Başlık</label><input required value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-xl bg-[#F5F3FF] px-3 py-2 text-sm outline-none focus-ring" /></div>
-        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Deneyimin</label><textarea required minLength={10} value={body} onChange={(e) => setBody(e.target.value)} rows={4} className="mt-1 w-full rounded-xl bg-[#F5F3FF] px-3 py-2 text-sm outline-none focus-ring" /></div>
-        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Ne kadardır kullanıyorsun?</label><input value={usageDuration} onChange={(e) => setUsageDuration(e.target.value)} className="mt-1 w-full rounded-xl bg-[#F5F3FF] px-3 py-2 text-sm outline-none focus-ring" /></div>
+        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Başlık</label><input required value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-xl bg-paper px-3 py-2 text-sm outline-none focus-ring" /></div>
+        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Deneyimin</label><textarea required minLength={10} value={body} onChange={(e) => setBody(e.target.value)} rows={4} className="mt-1 w-full rounded-xl bg-paper px-3 py-2 text-sm outline-none focus-ring" /></div>
+        <div><label className="text-xs font-semibold uppercase tracking-wide text-steel">Ne kadardır kullanıyorsun?</label><input value={usageDuration} onChange={(e) => setUsageDuration(e.target.value)} className="mt-1 w-full rounded-xl bg-paper px-3 py-2 text-sm outline-none focus-ring" /></div>
         {metricSchema.length > 0 && (
           <div className="border-t border-line pt-4">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-steel">Detaylı puanlar</p>
@@ -61,7 +76,7 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
               {metricSchema.map((m) => (
                 <div key={m.key} className="flex items-center justify-between gap-4">
                   <span className="text-sm text-ink">{m.label}</span>
-                  <div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setMetricScores((s) => ({ ...s, [m.key]: n }))} className={`h-7 w-7 rounded-full text-xs font-medium transition-colors ${metricScores[m.key] === n ? "bg-ink text-white" : "bg-[#F5F3FF] text-steel"}`}>{n}</button>))}</div>
+                  <div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => (<button type="button" key={n} onClick={() => setMetricScores((s) => ({ ...s, [m.key]: n }))} className={`h-7 w-7 rounded-full text-xs font-medium transition-colors ${metricScores[m.key] === n ? "bg-ink text-paper" : "bg-paper text-steel"}`}>{n}</button>))}</div>
                 </div>
               ))}
             </div>
@@ -69,7 +84,7 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
         )}
         {error && <p className="text-sm text-rust">{error}</p>}
         <div className="flex gap-3">
-          <button type="submit" disabled={loading} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50">{loading ? "Kaydediliyor…" : "Değişiklikleri kaydet"}</button>
+          <button type="submit" disabled={loading} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90 disabled:opacity-50">{loading ? "Kaydediliyor…" : "Değişiklikleri kaydet"}</button>
           <button type="button" onClick={() => setEditing(false)} className="px-4 py-2 text-sm text-steel hover:text-ink">Vazgeç</button>
         </div>
       </form>
@@ -77,7 +92,7 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
   }
 
   return (
-    <article className="rounded-3xl bg-white p-5 card-shadow">
+    <article className="rounded-3xl bg-surface p-5 card-shadow">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3"><RatingTag score={review.overallRating} size="sm" /><h3 className="font-semibold text-ink">{review.title}</h3></div>
         {review.verifiedPurchase && <span className="text-xs font-medium text-teal">● Doğrulanmış Alışveriş</span>}
@@ -93,9 +108,11 @@ export default function ReviewItem({ review, metricSchema, isOwner }: { review: 
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-steelLight">
-        <span>{review.user.displayName}{review.usageDuration ? ` — ${review.usageDuration}` : ""}</span>
+        <span><Link href={`/kullanici/${review.userId}`} className="font-medium text-steel hover:text-ink">{review.user.displayName}</Link>{review.usageDuration ? ` — ${review.usageDuration}` : ""}</span>
         <div className="flex items-center gap-3">
           <span>{new Date(review.createdAt).toLocaleDateString("tr-TR")}</span>
+          {!isOwner && (<button onClick={toggleHelpful} disabled={voting} aria-pressed={voted} className={`rounded-full px-3 py-1 font-medium transition-colors disabled:opacity-50 ${voted ? "bg-amberSoft text-amber" : "bg-paper text-steel hover:text-ink"}`}>👍 Faydalı{helpful > 0 ? ` (${helpful})` : ""}</button>)}
+          {isOwner && helpful > 0 && <span className="text-steel">👍 {helpful} kişi faydalı buldu</span>}
           {isOwner && (<><button onClick={() => setEditing(true)} className="font-medium text-steel hover:text-ink">Düzenle</button><button onClick={handleDelete} disabled={deleting} className="font-medium text-rust hover:text-rust/80 disabled:opacity-50">{deleting ? "Siliniyor…" : "Sil"}</button></>)}
         </div>
       </div>
