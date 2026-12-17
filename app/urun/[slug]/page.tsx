@@ -94,7 +94,7 @@ export default async function ProductPage({
 
   return (
     <main className="mx-auto max-w-3xl px-6 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {reviewCount > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
 
       <div className="pt-10 pb-8">
         <Link href={`/kategori/${product.subcategory.slug}`} className="text-xs font-semibold uppercase tracking-wide text-steelLight hover:text-ink">← {product.subcategory.name}</Link>
