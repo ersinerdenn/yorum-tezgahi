@@ -12,6 +12,8 @@ import ReviewFilters from "./ReviewFilters";
 import AddPhoto from "./AddPhoto";
 import { getLevel } from "@/lib/profile";
 import ComparePicker from "../../components/ComparePicker";
+import SpecCard from "../../components/SpecCard";
+import { parseSpecs } from "@/lib/specs";
 
 export const revalidate = 0;
 
@@ -112,6 +114,7 @@ export default async function ProductPage({
           <ComparePicker items={compareItems} current={[product.slug]} />
         </div>
         {user && (!product.imageUrl || isAdminUser(user)) && <AddPhoto productId={product.id} />}
+        <SpecCard specs={parseSpecs(product.specs)} />
       </div>
 
       <section className="border-t border-line py-8">
