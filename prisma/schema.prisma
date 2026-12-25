@@ -60,6 +60,7 @@ model Product {
   subcategoryId String
   subcategory   Subcategory @relation(fields: [subcategoryId], references: [id])
   imageUrl      String?
+  specs         Json?
   createdAt     DateTime    @default(now())
 
   reviews Review[]
