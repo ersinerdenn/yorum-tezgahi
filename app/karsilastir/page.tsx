@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import RatingTag from "../components/RatingTag";
 import ComparePicker from "../components/ComparePicker";
+import { parseSpecs } from "@/lib/specs";
 
 export const revalidate = 0;
 export const metadata: Metadata = { title: "Ürün Karşılaştırma", robots: { index: false, follow: true } };
@@ -52,6 +53,10 @@ export default async function ComparePage({ searchParams }: { searchParams: { ur
     { label: "Doğrulanmış alıcı", values: stats.map((s) => s.verified), fmt: (v) => `%${Math.round(v)}` },
     ...metricSchema.map((m, i) => ({ label: m.label, values: stats.map((s) => s.metrics[i]), fmt: (v: number) => v.toFixed(1), bar: true })),
   ];
+
+  const specMaps = sameCat.map((p) => new Map(parseSpecs(p.specs).map((s) => [s.k, s.v] as const)));
+  const specLabels: string[] = [];
+  for (const m of specMaps) for (const k of Array.from(m.keys())) if (!specLabels.includes(k)) specLabels.push(k);
 
   const title = sameCat.map((p) => `${p.brand} ${p.model}`).join(" vs ");
   const link = (list: string[]) => `/karsilastir?urunler=${list.join(",")}`;
@@ -114,6 +119,17 @@ export default async function ComparePage({ searchParams }: { searchParams: { ur
                   </tr>
                 );
               })}
+              {specLabels.length > 0 && (
+                <tr><td colSpan={sameCat.length + 1} className="border-b border-ink bg-amberSoft px-3.5 py-2 text-left text-[11px] font-bold uppercase tracking-wide text-steel">Teknik özellikler</td></tr>
+              )}
+              {specLabels.map((label) => (
+                <tr key={label}>
+                  <td className="border-b border-line p-3.5 text-left text-xs uppercase tracking-wide text-steel">{label}</td>
+                  {specMaps.map((m, i) => (
+                    <td key={i} className="border-b border-line p-3.5 text-ink">{m.get(label) ?? <span className="text-steelLight">—</span>}</td>
+                  ))}
+                </tr>
+              ))}
               <tr>
                 <td className="p-3.5" />
                 {stats.map(({ p }) => (
